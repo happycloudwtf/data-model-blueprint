@@ -17,6 +17,15 @@ Provide the business rules and, if available, the current schema, migrations, pu
 
 Expect an evidence-backed blueprint or a focused review: ownership and write paths, entities and value objects, relationships and invariants, query and retention decisions, contract mappings, migration phases, and verification. Unknown policies and untested assumptions should be called out, not guessed.
 
+## Blueprint collection
+
+See the [Blueprint Skills catalog](https://github.com/happycloudwtf/codebase-blueprint/blob/main/BLUEPRINTS.md). Product Structure defines families and capabilities; this skill focuses on data ownership, enforcement, and storage evolution. API Contract owns the consumer-visible representation.
+
+## Design references
+
+- [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) — version migrations with the code and verify both schema and data. Adapt overlapping old and new access paths to the actual deployment and rollback window.
+- [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html) — expand, migrate, and contract only after consumers have moved. The skill adds explicit reconciliation and cutover checks rather than assuming every change needs all phases.
+
 ## License
 
 [MIT](LICENSE)
