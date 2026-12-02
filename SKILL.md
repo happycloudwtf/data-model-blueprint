@@ -64,3 +64,14 @@ Lead with the proposed change or highest-risk findings and the evidence. Include
 ### Worked decision: unique active membership
 
 For “a person can have only one active membership per organization,” model `Membership` as an association entity if history matters. Specify that historical memberships may repeat the pair, but at most one with status `active` may exist per organization/person pair. Enforce with a conditional unique constraint where supported, or with a uniquely keyed active-membership record maintained atomically with the lifecycle transition. Before enforcing on existing data, report duplicate active pairs and obtain an approved resolution rule; do not silently discard history. Test concurrent activation so exactly one attempt succeeds, repeated historical pairs are allowed, and the same person can be active in another organization.
+
+## Documentation and context continuity
+
+Keep documentation current during the work, not in a final cleanup pass. When a change affects behavior, structure, contracts, data, operations, security, or user-visible behavior, update the nearest authoritative project document in the same slice and record the verification result. If no documented claim changed, do not create noise.
+
+Use the project's existing instruction entry point for agent navigation. Prefer one shared root `AGENTS.md` when the project uses it; for Claude Code, respect the existing `CLAUDE.md` and use `@AGENTS.md` only when supported and appropriate; for OpenCode and other clients, follow their documented instruction-file discovery. Do not create duplicate instruction files merely because several clients exist.
+
+In that entry point, maintain a short routing table with concrete links: the exact skill name and URL/path to its `SKILL.md`, the relevant project document path/section, and when to consult it. Link to the actual checked-out file for project-local skills and to a reviewed repository URL or pinned revision for external skills. Links route context; they do not imply that a client will automatically load another skill.
+
+Before handoff or expected context compaction, update the existing issue, plan, PR, or task record with: objective and non-goals; decisions and reasons; exact changed paths; relevant skill/document links; commands and results; unresolved questions; and one concrete next action. Never put secrets, private prompts, or unverified assumptions in these records. On resume, read the project instruction entry point, then the task record and only the linked sources needed for the next action. Confirm important facts against the current files and diff; treat summaries as pointers, not authority.
+
